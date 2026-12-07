@@ -2,9 +2,20 @@
   "manifestVersion": 2,
   "id": "agent-progress-bar",
   "name": "Progress Bar",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "What each agent is doing: status, tool calls, time running, and a progress bar when it prints ##progress N/M.",
   "license": "MIT",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "The Progress panel with four agents: two working with progress bars, one waiting for you, one idle; the status bar shows migrate tables 18/28 (verify)."
+  },
+  "screenshots": [
+    {
+      "path": "assets/cover.png",
+      "alt": "The Progress panel with four agents: two working with progress bars, one waiting for you, one idle; the status bar shows migrate tables 18/28 (verify).",
+      "caption": "Each agent gets a row; agents that print ##progress N/M get a bar."
+    }
+  ],
   "engines": {
     "orca": ">=1.4.248"
   },

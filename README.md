@@ -5,7 +5,7 @@ a row in the side panel with its status (working, waiting for you, idle), how ma
 made and how long it has been running. When an agent has a countable job, it can report progress
 and you get a real bar, in the panel and in the status bar.
 
-![The Progress panel with four agents, two of them with a progress bar](assets/panel.png)
+![The Progress panel with four agents, two of them with a progress bar](assets/cover.png)
 
 ## Reporting progress
 
