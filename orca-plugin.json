@@ -1,8 +1,8 @@
 {
   "manifestVersion": 2,
-  "id": "orca-progress-bar",
+  "id": "agent-progress-bar",
   "name": "Progress Bar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "What each agent is doing: status, tool calls, time running, and a progress bar when it prints ##progress N/M.",
   "license": "MIT",
   "engines": {
@@ -14,7 +14,7 @@
   "contributes": {
     "panels": [
       {
-        "id": "orca-progress-bar",
+        "id": "agent-progress-bar",
         "title": "Progress",
         "icon": "gauge",
         "entry": "src/panel.tsx",
