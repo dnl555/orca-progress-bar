@@ -1,0 +1,47 @@
+{
+  "manifestVersion": 2,
+  "id": "orca-progress-bar",
+  "name": "Progress Bar",
+  "version": "0.1.0",
+  "description": "What each agent is doing: status, tool calls, time running, and a progress bar when it prints ##progress N/M.",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "orca-progress-bar",
+        "title": "Progress",
+        "icon": "gauge",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "progress",
+        "icon": "gauge",
+        "tooltip": "Agent progress"
+      }
+    ],
+    "events": [
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "hooks": [
+      {
+        "event": "agent.tool.after"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "agent:read"
+    }
+  ]
+}
