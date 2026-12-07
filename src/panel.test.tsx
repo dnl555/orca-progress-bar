@@ -19,6 +19,8 @@ test('shows an empty state, then a row per agent with a bar when it reports', as
   const host = mockHost({ requests: { 'agents.get': { agents: {} } } })
   const view = await mount(panel, { host })
   assert.ok(view.find({ type: 'EmptyState' }))
+  // The bar needs a line in the agent's instructions; the empty state must say so.
+  assert.ok(view.find({ text: /CLAUDE\.md or AGENTS\.md/ }))
 
   await view.post('agents.changed', { agents })
   assert.equal(view.find({ type: 'EmptyState' }), null)

@@ -7,24 +7,28 @@ and you get a real bar, in the panel and in the status bar.
 
 ![The Progress panel with four agents, two of them with a progress bar](assets/cover.png)
 
-## Reporting progress
+## Setup (required for progress bars)
 
-The agent prints one line from any shell command:
+Status, tool calls and time running work out of the box. Progress bars don't: agents only report
+progress if their instructions tell them to. Add this line to your `CLAUDE.md` (Claude Code) or
+`AGENTS.md` (other agents), globally or per project:
+
+```md
+- When a task has a known number of steps (accounts, files, deploys), print `##progress <done>/<total> <label>` from a shell command after each step (Orca progress bar). Append it to a command you already run; never add commands or slow down just for it.
+```
+
+Without it you still see every agent in the panel, just never a bar. Sessions that are already
+open don't pick the line up; new ones do.
+
+## The progress line
 
 ```sh
 echo "##progress 18/28 deploy hooks (test)"
 ```
 
-That's `##progress done/total label (stage)`. Label and stage are optional. A script can print
-the line as it goes, and the last one counts. The agent doesn't install anything, the plugin
-reads the line from Orca's `agent.tool.after` hook.
-
-To get agents to do it, add something like this to your `CLAUDE.md` or `AGENTS.md`:
-
-```md
-When a task has a known number of steps, print `##progress <done>/<total> <label>` from a
-shell command after each step.
-```
+That's `##progress done/total label (stage)`. Label and stage are optional, and the last line
+wins. The agent doesn't install anything, the plugin reads the line from Orca's
+`agent.tool.after` hook.
 
 The status bar shows the most recent progress of an active agent, otherwise a count like
 `2 working, 1 waiting`.

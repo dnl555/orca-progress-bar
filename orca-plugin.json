@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "agent-progress-bar",
   "name": "Progress Bar",
-  "version": "0.1.2",
-  "description": "What each agent is doing: status, tool calls, time running, and a progress bar when it prints ##progress N/M.",
+  "version": "0.1.3",
+  "description": "What each agent is doing: status, tool calls and time running. Progress bars need one setup step: a line in CLAUDE.md or AGENTS.md telling agents to print ##progress N/M (see the README).",
   "license": "MIT",
   "cover": {
     "path": "assets/cover.png",

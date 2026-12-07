@@ -57,7 +57,8 @@ export default function Panel() {
     return (
       <EmptyState icon="gauge" title="No agents yet" description="Agents in Orca terminals show up here.">
         <Text muted size="xs">
-          For a bar, have the agent print <Code>##progress 3/10 label (stage)</Code>.
+          Progress bars need one setup step: tell your agents in CLAUDE.md or AGENTS.md to print{' '}
+          <Code>##progress 3/10 label</Code> after each step. See the README.
         </Text>
       </EmptyState>
     )
